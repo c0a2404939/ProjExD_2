@@ -45,7 +45,7 @@ def gameover(screen: pg.Surface) -> None:
     screen.blit(txt, txt_rct)
 
     # 泣いているこうかとん画像
-    sad_img = pg.transform.rotozoom(pg.image.load("fig/8.png"), 0, 1)
+    sad_img = pg.image.load("fig/8.png")
     sad_rct = sad_img.get_rect(center=(WIDTH//2 + 220, HEIGHT//2))
     screen.blit(sad_img, sad_rct)
     sad_rct = sad_img.get_rect(center=(WIDTH//2 - 220, HEIGHT//2))
@@ -53,7 +53,6 @@ def gameover(screen: pg.Surface) -> None:
 
     pg.display.update()
     time.sleep(5)  # 5秒停止
-
 
 
 def main():
