@@ -54,11 +54,27 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)  # 5秒停止
 
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    爆弾Surfaceのリストと加速度リストを返す関数
+    戻り値: bb_imgs・・・サイズの違う爆弾Surfaceのリスト
+            bb_accs・・・加速度(1〜10)のリスト
+    """
+    bb_imgs = []
+    for r in range(1, 11):
+        bb_img= pg.Surface((20*r, 20*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
+        bb_imgs.append(bb_img)
+    bb_accs = [a for a in range(1, 11)]
+    return bb_imgs, bb_accs
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bg_img = pg.image.load("fig/pg_bg.jpg")    
+    bg_img = pg.image.load("fig/pg_bg.jpg")
+
+    bb_imgs, bb_accs = init_bb_imgs()
+
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
@@ -114,6 +130,16 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
+     
+        avx = vx * bb_accs[min(tmr//500, 9)]
+        avy = vy * bb_accs[min(tmr//500, 9)]
+        bb_rct.move_ip(avx, avy)  # 爆弾の速度を更新
+        bb_img = bb_imgs[min(tmr//500, 9)]  # 爆弾の画像を更新
+        bb_rct.width = bb_img.get_rect().width  # Rectのwidth属性を更新
+        bb_rct.height = bb_img.get_rect().height  # Rectのheight属性を更新
+        bb_img.set_colorkey((0, 0, 0))  # 黒色を透過色に設定
+        screen.blit(bb_img, bb_rct)
+
 
 
 if __name__ == "__main__":
