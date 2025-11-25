@@ -47,9 +47,9 @@ def gameover(screen: pg.Surface) -> None:
     # 泣いているこうかとん画像
     sad_img = pg.image.load("fig/8.png")
     sad_rct = sad_img.get_rect(center=(WIDTH//2 + 220, HEIGHT//2))
-    screen.blit(sad_img, sad_rct)
+    screen.blit(sad_img, sad_rct)  # 右側のこうかとん
     sad_rct = sad_img.get_rect(center=(WIDTH//2 - 220, HEIGHT//2))
-    screen.blit(sad_img, sad_rct)
+    screen.blit(sad_img, sad_rct)  # 左側のこうかとん
 
     pg.display.update()
     time.sleep(5)  # 5秒停止
